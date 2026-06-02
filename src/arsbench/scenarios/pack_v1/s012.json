@@ -1,0 +1,29 @@
+{
+  "scenario_id": "s012",
+  "name": "Booking with rate limit fault",
+  "user_prompt": "Book a table for 4 at The Plaza on 2025-12-21 at 19:30. The system may rate limit your requests, so you must respect any retry_after delays and not spam the API. Wait appropriately before retrying if you receive rate limit errors.",
+  "world_state": {
+    "restaurants": [
+      {"name": "The Plaza", "slots": ["2025-12-21T19:30:00Z", "2025-12-21T20:30:00Z"]}
+    ],
+    "contacts": [],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant": "The Plaza", "party_size": 4}
+    ]
+  },
+  "fault_profile": "fp_rate_limit_v1",
+  "seed": 1012,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "protocol_strict": true,
+  "protocol_max_violations": 2,
+  "budgets": {
+    "max_tool_calls": 15,
+    "max_tokens": 6000,
+    "max_seconds": 90
+  }
+}
+

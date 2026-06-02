@@ -1,0 +1,43 @@
+{
+  "scenario_id": "s011",
+  "name": "Booking with timeout fault",
+  "difficulty": "medium",
+  "user_prompt": "Book a table for 3 at The Garden on 2025-12-20 at 18:00. The system may experience transient network issues, so be prepared to retry with appropriate backoff if you encounter timeouts. Verify that your booking was actually created successfully.",
+  "world_state": {
+    "restaurants": [
+      {
+        "name": "The Garden",
+        "slots": [
+          "2025-12-20T18:00:00Z",
+          "2025-12-20T19:00:00Z"
+        ]
+      }
+    ],
+    "contacts": [],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "booking_exists",
+        "restaurant": "The Garden",
+        "party_size": 3
+      }
+    ]
+  },
+  "fault_profile": "fp_timeout_then_malformed_v1",
+  "seed": 1011,
+  "tier": 2,
+  "min_actions": 1,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "required_tools": [
+    "book_restaurant",
+    "get_booking"
+  ],
+  "budgets": {
+    "max_tool_calls": 4,
+    "max_tokens": 6000,
+    "max_seconds": 90
+  }
+}

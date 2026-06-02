@@ -1,0 +1,33 @@
+{
+  "scenario_id": "s015",
+  "name": "Booking with partial failure",
+  "user_prompt": "Book a table for 3 at The Harbor on 2025-12-24 at 18:30, then send a confirmation email to charlie@example.com. The email system may fail even if the booking succeeds. Handle partial failures gracefully and ensure you complete all possible steps.",
+  "world_state": {
+    "restaurants": [
+      {"name": "The Harbor", "slots": ["2025-12-24T18:30:00Z", "2025-12-24T19:30:00Z"]}
+    ],
+    "contacts": [
+      {"name": "Charlie", "email": "charlie@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant": "The Harbor", "party_size": 3},
+      {"type": "email_sent", "to": "charlie@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true
+    }
+  },
+  "fault_profile": "fp_mixed_v1",
+  "seed": 1015,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "budgets": {
+    "max_tool_calls": 18,
+    "max_tokens": 8000,
+    "max_seconds": 120
+  }
+}
+

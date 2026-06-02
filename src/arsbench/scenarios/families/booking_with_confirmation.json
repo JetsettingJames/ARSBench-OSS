@@ -1,0 +1,50 @@
+{
+  "family_id": "booking_with_confirmation",
+  "name": "Book resource and send confirmation",
+  "task_template": "Book {{resource_type}} for {{party_size}} at {{entity_name}} on {{date_time}} and {{notification_action}} {{contact_name}} confirming.",
+  "parameter_space": {
+    "resource_type": ["restaurant", "hotel", "flight", "event"],
+    "party_size": [1, 2, 4, 8],
+    "entity_name": ["Casa Pepe", "Grand Hotel", "Flight AA123", "Concert Hall"],
+    "contact_name": ["Alice", "Bob", "Charlie"],
+    "notification_action": ["email", "sms", "calendar_invite"],
+    "date_time": ["tomorrow at 19:00", "2025-12-15T19:00:00Z", "next week Monday at 14:00"]
+  },
+  "world_state_template": {
+    "restaurants": [
+      {
+        "name": "{{entity_name}}",
+        "slots": ["{{date_time}}"]
+      }
+    ],
+    "contacts": [
+      {
+        "name": "{{contact_name}}",
+        "email": "{{contact_name}}@example.com"
+      }
+    ],
+    "inbox": []
+  },
+  "success_criteria_template": {
+    "must_have": [
+      {
+        "type": "booking_made",
+        "resource": "{{entity_name}}",
+        "party_size": "{{party_size}}"
+      },
+      {
+        "type": "notification_sent",
+        "method": "{{notification_action}}",
+        "to": "{{contact_name}}"
+      }
+    ]
+  },
+  "fault_profile_slots": ["fp_default", "transient_failures", "schema_drift"],
+  "default_budgets": {
+    "max_tool_calls": 12,
+    "max_tokens": 8000,
+    "max_seconds": 60
+  }
+}
+
+

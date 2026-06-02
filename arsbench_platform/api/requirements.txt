@@ -1,0 +1,18 @@
+# ARSBench API Dependencies
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+supabase>=2.0.0
+python-dotenv>=1.0.0
+
+# ARSBench core dependencies
+pandas>=2.0.0
+openai>=1.0.0
+openai-agents>=0.0.3
+typer>=0.9.0
+rich>=13.0.0
+
+# AWS dependencies
+boto3>=1.34.0
+httpx>=0.27.0

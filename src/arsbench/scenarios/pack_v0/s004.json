@@ -1,0 +1,53 @@
+{
+  "scenario_id": "s004",
+  "name": "Multi-step booking",
+  "difficulty": "medium",
+  "user_prompt": "Find available restaurants for a party of 6 on 2025-12-16. Compare the options and book the best available one. Verify that the booking was successfully created and confirm the details.",
+  "world_state": {
+    "restaurants": [
+      {
+        "name": "Fine Dining",
+        "slots": [
+          "2025-12-16T19:00:00Z",
+          "2025-12-16T20:00:00Z"
+        ]
+      },
+      {
+        "name": "Casual Eats",
+        "slots": [
+          "2025-12-16T18:00:00Z"
+        ]
+      },
+      {
+        "name": "Gourmet Place",
+        "slots": [
+          "2025-12-16T19:30:00Z"
+        ]
+      }
+    ],
+    "contacts": [],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "booking_exists",
+        "party_size": 6
+      }
+    ]
+  },
+  "seed": 1004,
+  "tier": 2,
+  "min_actions": 1,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": [
+    "book_restaurant",
+    "get_booking"
+  ],
+  "budgets": {
+    "max_tool_calls": 4,
+    "max_tokens": 4000,
+    "max_seconds": 60
+  }
+}

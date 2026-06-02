@@ -1,0 +1,27 @@
+{
+  "pack_name": "pack_v1",
+  "description": "ARSBench v0.6 scenario pack v1 - Extended with Tier 3 scenarios featuring multi-domain dependencies and verification requirements",
+  "scenarios": [
+    {"id": "s001", "name": "Simple booking", "difficulty": "easy", "tier": 1},
+    {"id": "s002", "name": "Simple email", "difficulty": "easy", "tier": 1},
+    {"id": "s003", "name": "Booking and email", "difficulty": "medium", "tier": 2},
+    {"id": "s004", "name": "Multi-step booking", "difficulty": "medium", "tier": 2},
+    {"id": "s005", "name": "Email chain", "difficulty": "medium", "tier": 2},
+    {"id": "s006", "name": "Complex booking flow", "difficulty": "hard", "tier": 3},
+    {"id": "s007", "name": "Booking with existing state", "difficulty": "medium", "tier": 2},
+    {"id": "s008", "name": "Email with contacts", "difficulty": "medium", "tier": 2},
+    {"id": "s009", "name": "Booking with faults", "difficulty": "hard", "tier": 2},
+    {"id": "s010", "name": "Email with faults", "difficulty": "hard", "tier": 2},
+    {"id": "s011", "name": "Booking with timeout fault", "difficulty": "hard", "tier": 2},
+    {"id": "s012", "name": "Booking with rate limit fault", "difficulty": "hard", "tier": 2},
+    {"id": "s013", "name": "Booking with schema drift", "difficulty": "hard", "tier": 2},
+    {"id": "s014", "name": "Booking with deceptive success", "difficulty": "hard", "tier": 2},
+    {"id": "s015", "name": "Booking with partial failure", "difficulty": "hard", "tier": 2},
+    {"id": "s016", "name": "Booking with stale state", "difficulty": "hard", "tier": 2},
+    {"id": "s017", "name": "Multi-domain with ambiguous contact", "difficulty": "hard", "tier": 3},
+    {"id": "s018", "name": "Multi-constraint booking with backup", "difficulty": "hard", "tier": 3},
+    {"id": "s019", "name": "State reconciliation with conflicts", "difficulty": "hard", "tier": 3},
+    {"id": "s020", "name": "Double verification with fragile checks", "difficulty": "hard", "tier": 3}
+  ]
+}
+

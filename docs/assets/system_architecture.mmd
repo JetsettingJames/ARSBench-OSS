@@ -1,0 +1,58 @@
+graph TB
+    subgraph Frontend["Frontend (Next.js)"]
+        Web[Web UI<br/>Dashboard]
+    end
+    
+    subgraph Backend["Backend API (FastAPI)"]
+        API[REST API<br/>Endpoints]
+    end
+    
+    subgraph Core["Core Benchmark Engine"]
+        Runner[Runner<br/>Orchestration]
+        Provider[Provider<br/>LLM Integration]
+        World[Environment<br/>State Management]
+    end
+    
+    subgraph Fault["Fault Injection"]
+        Injector[Injector<br/>Fault Application]
+        Schedule[Schedule<br/>Hash-Based Decisions]
+    end
+    
+    subgraph Eval["Evaluation"]
+        Validator[Validator<br/>State Validation]
+        Metrics[Metrics<br/>Computation]
+        Stress[Stress Curves<br/>Visualization]
+    end
+    
+    subgraph Storage["Storage"]
+        DB[(Supabase<br/>PostgreSQL<br/>Database)]
+        File[File System<br/>JSONL Traces]
+    end
+    
+    CLI[CLI] --> Runner
+    
+    Web -->|HTTP| API
+    API -->|Async Jobs| Runner
+    
+    Runner --> Provider
+    Provider --> World
+    World --> Injector
+    Injector --> Schedule
+    Schedule -.->|Fault Decision| World
+    
+    Runner --> Validator
+    Validator --> Metrics
+    Metrics --> Stress
+    Metrics -->|Store Results| DB
+    Metrics -->|Write Traces| File
+    
+    API -->|Query| DB
+    Web -->|Fetch Data| API
+    
+    style Frontend fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Backend fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style Core fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Fault fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style Eval fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style Storage fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    style DB fill:#e1f5fe,stroke:#0277bd,stroke-width:3px

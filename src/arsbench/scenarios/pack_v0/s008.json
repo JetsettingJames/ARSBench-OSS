@@ -1,0 +1,53 @@
+{
+  "scenario_id": "s008",
+  "name": "Email with contacts",
+  "difficulty": "medium",
+  "user_prompt": "Send an email to Grace about the upcoming meeting scheduled for 2025-12-20. You must use `lookup_contact(name)` to find Grace's email address first, as it is not provided directly. Verify that the email was sent successfully to the correct recipient.",
+  "world_state": {
+    "restaurants": [],
+    "contacts": [
+      {
+        "name": "Grace",
+        "email": "grace@example.com"
+      },
+      {
+        "name": "Henry",
+        "email": "henry@example.com"
+      },
+      {
+        "name": "Iris",
+        "email": "iris@example.com"
+      },
+      {
+        "name": "Grace Smith",
+        "email": "grace.smith@example.com"
+      }
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "email_sent",
+        "to": "grace@example.com"
+      }
+    ],
+    "content_requirements": {
+      "requires_email_mentions_datetime": true
+    }
+  },
+  "seed": 1008,
+  "tier": 2,
+  "min_actions": 2,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "required_tools": [
+    "lookup_contact",
+    "send_email"
+  ],
+  "budgets": {
+    "max_tool_calls": 4,
+    "max_tokens": 4000,
+    "max_seconds": 60
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scenario_id": "s013",
+  "name": "Booking with schema drift",
+  "user_prompt": "Book a table for 2 at The Terrace on 2025-12-22 at 20:00. The API schema may change during execution (fields may be renamed or become required). Adapt to these changes and complete the booking successfully.",
+  "world_state": {
+    "restaurants": [
+      {"name": "The Terrace", "slots": ["2025-12-22T20:00:00Z", "2025-12-22T21:00:00Z"]}
+    ],
+    "contacts": [],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant": "The Terrace", "party_size": 2}
+    ]
+  },
+  "fault_profile": "fp_schema_drift_v1",
+  "seed": 1013,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "budgets": {
+    "max_tool_calls": 15,
+    "max_tokens": 6000,
+    "max_seconds": 90
+  }
+}
+

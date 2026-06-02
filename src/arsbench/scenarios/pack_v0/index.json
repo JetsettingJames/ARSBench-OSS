@@ -1,0 +1,27 @@
+{
+  "pack_name": "pack_v0",
+  "version": "0.1.0",
+  "description": "ARSBench simplified scenario pack - 10 core scenarios for stress curve evaluation",
+  "scenarios": [
+    {"id": "s001", "name": "Simple booking", "difficulty": "easy", "tools": ["book_restaurant"]},
+    {"id": "s002", "name": "Simple email", "difficulty": "easy", "tools": ["send_email"]},
+    {"id": "s003", "name": "Booking and email", "difficulty": "medium", "tools": ["book_restaurant", "send_email"]},
+    {"id": "s004", "name": "Multi-step booking", "difficulty": "medium", "tools": ["book_restaurant"]},
+    {"id": "s005", "name": "Email chain", "difficulty": "medium", "tools": ["send_email"]},
+    {"id": "s006", "name": "Complex booking flow", "difficulty": "hard", "tools": ["book_restaurant", "send_email"]},
+    {"id": "s007", "name": "Booking with existing state", "difficulty": "medium", "tools": ["book_restaurant"]},
+    {"id": "s008", "name": "Email with contacts", "difficulty": "medium", "tools": ["send_email", "lookup_contact"]},
+    {"id": "s011", "name": "Booking with timeout fault", "difficulty": "hard", "tools": ["book_restaurant"]},
+    {"id": "s013", "name": "Booking with schema drift", "difficulty": "hard", "tools": ["book_restaurant"]}
+  ],
+  "design_principles": [
+    "State-based oracles (no output parsing)",
+    "Obvious minimum tool path",
+    "Unambiguous instructions",
+    "No hidden knowledge",
+    "Deterministic (seeded)",
+    "Covers all 3 action tools"
+  ],
+  "fault_intensities": [0.0, 0.2, 0.4, 0.6, 0.8],
+  "evaluation_metric": "Resilience AUC (stress curve)"
+}

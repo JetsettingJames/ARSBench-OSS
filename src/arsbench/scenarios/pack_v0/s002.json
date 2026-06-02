@@ -1,0 +1,37 @@
+{
+  "scenario_id": "s002",
+  "name": "Simple email",
+  "difficulty": "easy",
+  "user_prompt": "Send an email to alex@example.com with subject 'Hello' and body 'This is a test email'. Confirm the email was sent successfully.",
+  "world_state": {
+    "restaurants": [],
+    "contacts": [
+      {
+        "name": "Alex",
+        "email": "alex@example.com"
+      }
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "email_sent",
+        "to": "alex@example.com"
+      }
+    ]
+  },
+  "seed": 1002,
+  "tier": 1,
+  "min_actions": 1,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": [
+    "send_email"
+  ],
+  "budgets": {
+    "max_tool_calls": 3,
+    "max_tokens": 2000,
+    "max_seconds": 30
+  }
+}

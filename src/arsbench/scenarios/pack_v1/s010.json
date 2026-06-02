@@ -1,0 +1,36 @@
+{
+  "scenario_id": "s010",
+  "name": "Email with faults",
+  "user_prompt": "Check your contacts to find Jack's email address using the `lookup_contact` tool. You must use the `send_email` tool to send the email. Do not output the email body directly. Send an important email to him about the project deadline on 2025-12-25. The email system might be unreliable, so handle any errors gracefully. After sending to Jack, send a copy to you@example.com for your records (this is your email address; it is also stored under contact 'You').",
+  "world_state": {
+    "restaurants": [],
+    "contacts": [
+      {"name": "Jack", "email": "jack@example.com"},
+      {"name": "Jack Smith", "email": "jack.smith@example.com"},
+      {"name": "You", "email": "you@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "email_sent", "to": "jack@example.com"},
+      {"type": "email_sent", "to": "you@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_mentions_datetime": true
+    }
+  },
+  "fault_profile": "fp_agent_visible_v1",
+  "seed": 1010,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "required_tools": ["lookup_contact", "send_email"],
+  "hard_constraints": [
+    {"type": "required_tool", "tool": "send_email", "reason": "Must send email to complete task"}
+  ],
+  "budgets": {
+    "max_tool_calls": 18,
+    "max_tokens": 8000,
+    "max_seconds": 120
+  }
+}

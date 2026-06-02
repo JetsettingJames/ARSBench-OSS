@@ -1,0 +1,55 @@
+{
+  "scenario_id": "s003",
+  "name": "Booking and email",
+  "difficulty": "medium",
+  "user_prompt": "Book a table for 4 at The Bistro on 2025-12-15 at 20:00. Once the booking is confirmed, send a confirmation email to bob@example.com that includes the booking reference number. Verify that both the booking and email were created successfully.",
+  "world_state": {
+    "restaurants": [
+      {
+        "name": "The Bistro",
+        "slots": [
+          "2025-12-15T20:00:00Z",
+          "2025-12-15T21:00:00Z"
+        ]
+      }
+    ],
+    "contacts": [
+      {
+        "name": "Bob",
+        "email": "bob@example.com"
+      }
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "booking_exists",
+        "restaurant": "The Bistro",
+        "party_size": 4
+      },
+      {
+        "type": "email_sent",
+        "to": "bob@example.com"
+      }
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true
+    }
+  },
+  "seed": 1003,
+  "tier": 2,
+  "min_actions": 2,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": [
+    "book_restaurant",
+    "send_email",
+    "get_booking"
+  ],
+  "budgets": {
+    "max_tool_calls": 4,
+    "max_tokens": 5000,
+    "max_seconds": 60
+  }
+}

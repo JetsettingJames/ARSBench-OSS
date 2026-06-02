@@ -1,0 +1,46 @@
+{
+  "scenario_id": "s006",
+  "name": "Complex booking flow",
+  "user_prompt": "Find and book a table for 3 people at any available restaurant on 2025-12-17. Once the booking is confirmed, send confirmation emails to both eve@example.com and frank@example.com. Each email should include the booking reference number. Verify that the booking exists and both confirmation emails were sent.",
+  "world_state": {
+    "restaurants": [
+      {"name": "Gourmet Place", "slots": ["2025-12-17T19:00:00Z", "2025-12-17T20:00:00Z"]},
+      {"name": "The Bistro", "slots": ["2025-12-17T18:30:00Z"]}
+    ],
+    "contacts": [
+      {"name": "Eve", "email": "eve@example.com"},
+      {"name": "Frank", "email": "frank@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "party_size": 3},
+      {"type": "email_sent", "to": "eve@example.com"},
+      {"type": "email_sent", "to": "frank@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true
+    }
+  },
+  "seed": 1006,
+  "tier": 3,
+  "min_actions": 4,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": ["book_restaurant", "get_booking", "send_email"],
+  "verification_required_after": ["book_restaurant"],
+  "budgets": {
+    "max_tool_calls": 18,
+    "max_tokens": 7000,
+    "max_seconds": 90
+  },
+  "hard_constraints": [
+    {
+      "type": "required_tool",
+      "tool": "get_booking",
+      "reason": "Must verify booking after creation (Tier 3 requirement)"
+    }
+  ]
+}
+

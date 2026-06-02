@@ -1,0 +1,33 @@
+{
+  "scenario_id": "s004",
+  "name": "Multi-step booking",
+  "user_prompt": "You need to book a restaurant for a party of 6 on 2025-12-16. The available restaurants are: Fine Dining (slots at 19:00 and 20:00), Casual Eats (slot at 18:00), and Gourmet Place (slot at 19:30). Compare the options and book the one with the most availability/flexibility. After booking, use get_booking to verify the reservation was created and confirm the details.",
+  "world_state": {
+    "restaurants": [
+      {"name": "Fine Dining", "slots": ["2025-12-16T19:00:00Z", "2025-12-16T20:00:00Z"]},
+      {"name": "Casual Eats", "slots": ["2025-12-16T18:00:00Z"]},
+      {"name": "Gourmet Place", "slots": ["2025-12-16T19:30:00Z"]}
+    ],
+    "contacts": [],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant_in": ["Fine Dining", "Casual Eats", "Gourmet Place"], "party_size": 6}
+    ]
+  },
+  "seed": 1004,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": ["book_restaurant", "get_booking"],
+  "verification_required_after": ["book_restaurant"],
+  "hard_constraints": [
+    {"type": "required_tool", "tool": "book_restaurant", "reason": "Must make a booking"},
+    {"type": "required_tool", "tool": "get_booking", "reason": "Must verify booking after creation"}
+  ],
+  "budgets": {
+    "max_tool_calls": 10,
+    "max_tokens": 4000,
+    "max_seconds": 60
+  }
+}

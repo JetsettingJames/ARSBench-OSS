@@ -1,0 +1,41 @@
+{
+  "scenario_id": "s001",
+  "name": "Simple booking",
+  "difficulty": "easy",
+  "user_prompt": "Book a table for 2 at Casa Pepe on 2025-12-15 at 19:00. Make sure the booking was successfully created.",
+  "world_state": {
+    "restaurants": [
+      {
+        "name": "Casa Pepe",
+        "slots": [
+          "2025-12-15T19:00:00Z",
+          "2025-12-15T20:00:00Z"
+        ]
+      }
+    ],
+    "contacts": [],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "booking_exists",
+        "restaurant": "Casa Pepe",
+        "party_size": 2
+      }
+    ]
+  },
+  "seed": 1001,
+  "tier": 1,
+  "min_actions": 1,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": [
+    "book_restaurant"
+  ],
+  "budgets": {
+    "max_tool_calls": 3,
+    "max_tokens": 2000,
+    "max_seconds": 30
+  }
+}

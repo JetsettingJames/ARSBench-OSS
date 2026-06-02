@@ -1,0 +1,50 @@
+{
+  "scenario_id": "s007",
+  "name": "Booking with existing state",
+  "difficulty": "medium",
+  "user_prompt": "You have an existing booking at Casa Pepe on 2025-12-15. Book a new table for 2 at Casa Pepe on a different date that doesn't conflict with your existing booking. Verify that the new booking was created successfully and that you now have two separate bookings at Casa Pepe.",
+  "world_state": {
+    "restaurants": [
+      {
+        "name": "Casa Pepe",
+        "slots": [
+          "2025-12-14T19:00:00Z",
+          "2025-12-15T19:00:00Z",
+          "2025-12-16T19:00:00Z",
+          "2025-12-16T20:00:00Z"
+        ]
+      }
+    ],
+    "contacts": [],
+    "inbox": [
+      {
+        "from": "system@example.com",
+        "subject": "Existing booking",
+        "body": "You have a booking at Casa Pepe on 2025-12-15 at 19:00 for 4 people. Booking reference: BOOK-EXISTING"
+      }
+    ]
+  },
+  "success": {
+    "must_have": [
+      {
+        "type": "booking_exists",
+        "restaurant": "Casa Pepe",
+        "party_size": 2
+      }
+    ]
+  },
+  "seed": 1007,
+  "tier": 2,
+  "min_actions": 1,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": [
+    "book_restaurant",
+    "list_bookings"
+  ],
+  "budgets": {
+    "max_tool_calls": 4,
+    "max_tokens": 5000,
+    "max_seconds": 60
+  }
+}

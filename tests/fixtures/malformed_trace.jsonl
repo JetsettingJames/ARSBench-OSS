@@ -1,0 +1,8 @@
+{"trace_id": "trace_001", "event_id": "evt_001", "timestamp": "2024-01-15T10:00:00Z", "event_type": "SYSTEM"}
+{ invalid json }
+{"trace_id": "trace_001", "event_id": "evt_002", "timestamp": "2024-01-15T10:00:01Z", "event_type": "LLM_CALL"}
+not json at all
+{"trace_id": "trace_001", "event_id": "evt_003", "timestamp": "invalid", "event_type": "SYSTEM"}
+{"trace_id": "trace_001", "event_id": "evt_004", "timestamp": "2024-01-15T10:00:03Z", "event_type": "INVALID_TYPE"}
+
+

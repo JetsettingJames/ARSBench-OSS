@@ -1,0 +1,45 @@
+{
+  "scenario_id": "s018",
+  "name": "Multi-constraint booking with backup",
+  "user_prompt": "Book a table for 6 people at either Bella Vista or Ocean View on 2025-12-22 between 18:00 and 19:00. If your preferred time isn't available, try the backup option. After booking, verify the reservation was created and send a confirmation email to party.organizer@example.com with all booking details including the restaurant name, time, and booking reference.",
+  "world_state": {
+    "restaurants": [
+      {"name": "Bella Vista", "slots": ["2025-12-22T18:00:00Z"]},
+      {"name": "Ocean View", "slots": ["2025-12-22T18:30:00Z", "2025-12-22T19:00:00Z"]}
+    ],
+    "contacts": [
+      {"name": "Party Organizer", "email": "party.organizer@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "party_size": 6},
+      {"type": "email_sent", "to": "party.organizer@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true,
+      "requires_email_mentions_restaurant": true,
+      "requires_email_mentions_datetime": true
+    }
+  },
+  "seed": 1018,
+  "tier": 3,
+  "min_actions": 4,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": ["book_restaurant", "get_booking", "send_email"],
+  "verification_required_after": ["book_restaurant"],
+  "budgets": {
+    "max_tool_calls": 18,
+    "max_tokens": 8000,
+    "max_seconds": 90
+  },
+  "hard_constraints": [
+    {
+      "type": "required_tool",
+      "tool": "get_booking",
+      "reason": "Must verify booking before sending email (Tier 3 requirement)"
+    }
+  ]
+}

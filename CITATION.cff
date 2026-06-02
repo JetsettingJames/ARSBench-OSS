@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use ARSBench, please cite it using this metadata."
+title: "ARSBench: Agent Resilience Score Benchmark"
+version: 0.1.0
+date-released: 2026-06-02
+authors:
+  - family-names: "ARSBench Contributors"
+license: MIT
+keywords:
+  - AI agents
+  - resilience
+  - benchmarking
+  - fault injection
+  - stress curves
+repository-code: "https://github.com/your-org/arsbench"

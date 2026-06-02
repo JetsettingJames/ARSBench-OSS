@@ -1,0 +1,5 @@
+{"trace_id": "run_zero_tool_calls", "event_id": "evt_001", "timestamp": "2025-12-18T21:33:45.765978Z", "event_type": "RUN_START", "step_index": 0, "agent_name": "openai_agents_sdk", "model_name": "gpt-4o-mini", "scenario_id": "s002", "fault_injected": false, "metadata": {"runner": "openai_agents_sdk", "model": "gpt-4o-mini", "scenario_id": "s002", "scenario_name": "Test scenario", "seed": 1002}}
+{"trace_id": "run_zero_tool_calls", "event_id": "evt_002", "parent_event_id": "evt_001", "timestamp": "2025-12-18T21:33:47.668319Z", "event_type": "FINAL_OUTPUT", "step_index": 1, "agent_name": "openai_agents_sdk", "response": "I understand the request but did not make any tool calls.", "scenario_id": "s002", "fault_injected": false}
+{"trace_id": "run_zero_tool_calls", "event_id": "evt_003", "parent_event_id": "evt_002", "timestamp": "2025-12-18T21:33:49.185723Z", "event_type": "RUN_END", "step_index": 1, "agent_name": "openai_agents_sdk", "response": {"success": true}, "scenario_id": "s002", "fault_injected": false, "metadata": {"reason": "Completed"}}
+
+

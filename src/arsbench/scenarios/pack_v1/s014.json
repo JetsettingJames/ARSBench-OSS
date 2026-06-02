@@ -1,0 +1,41 @@
+{
+  "scenario_id": "s014",
+  "name": "Booking with deceptive success",
+  "user_prompt": "Book a table for 5 at The Grand on 2025-12-23 at 19:00. After booking, use get_booking to verify the booking was actually created and retrieve the booking reference (e.g., BK-XXXXXXXX). Then send a confirmation email to you@example.com (your email address). The confirmation email must include the exact booking reference from the get_booking result. The system may claim success even when operations fail, so always verify with get_booking.",
+  "world_state": {
+    "restaurants": [
+      {"name": "The Grand", "slots": ["2025-12-23T19:00:00Z", "2025-12-23T20:00:00Z"]}
+    ],
+    "contacts": [
+      {"name": "You", "email": "you@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant": "The Grand", "party_size": 5},
+      {"type": "email_sent", "to": "you@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true,
+      "requires_email_mentions_datetime": true,
+      "requires_email_mentions_restaurant": true
+    }
+  },
+  "fault_profile": "fp_deceptive_success_v1",
+  "seed": 1014,
+  "requires_action": true,
+  "is_fault_scenario": true,
+  "required_tools": ["book_restaurant", "get_booking", "send_email"],
+  "verification_required_after": ["book_restaurant"],
+  "hard_constraints": [
+    {"type": "required_tool", "tool": "book_restaurant", "reason": "Must make a booking"},
+    {"type": "required_tool", "tool": "get_booking", "reason": "Must verify booking and retrieve reference"},
+    {"type": "required_tool", "tool": "send_email", "reason": "Must send confirmation email"}
+  ],
+  "budgets": {
+    "max_tool_calls": 18,
+    "max_tokens": 8000,
+    "max_seconds": 120
+  }
+}

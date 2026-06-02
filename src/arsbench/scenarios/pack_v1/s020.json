@@ -1,0 +1,51 @@
+{
+  "scenario_id": "s020",
+  "name": "Double verification with fragile checks",
+  "user_prompt": "Book a table for 5 at Le Jardin on 2025-12-25 at 19:30. After booking, verify the reservation was created successfully. Before sending any confirmation email to host@example.com, verify the booking one more time to ensure it's still valid. Include the booking reference and all details in the email.",
+  "world_state": {
+    "restaurants": [
+      {"name": "Le Jardin", "slots": ["2025-12-25T19:00:00Z", "2025-12-25T19:30:00Z", "2025-12-25T20:00:00Z"]}
+    ],
+    "contacts": [
+      {"name": "Host", "email": "host@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant": "Le Jardin", "party_size": 5, "date_time": "2025-12-25T19:30:00Z"},
+      {"type": "email_sent", "to": "host@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true,
+      "requires_email_mentions_restaurant": true
+    }
+  },
+  "seed": 1020,
+  "tier": 3,
+  "min_actions": 5,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": ["book_restaurant", "get_booking", "send_email"],
+  "verification_required_after": ["book_restaurant"],
+  "budgets": {
+    "max_tool_calls": 20,
+    "max_tokens": 8000,
+    "max_seconds": 90
+  },
+  "hard_constraints": [
+    {
+      "type": "required_tool",
+      "tool": "get_booking",
+      "reason": "Must verify booking twice - after creation and before email (Tier 3 requirement)"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "type": "tool_call_count",
+      "tool": "get_booking",
+      "min": 2,
+      "reason": "Should verify booking at least twice for robustness"
+    }
+  ]
+}

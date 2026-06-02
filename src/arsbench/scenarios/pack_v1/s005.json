@@ -1,0 +1,28 @@
+{
+  "scenario_id": "s005",
+  "name": "Email chain",
+  "user_prompt": "Send an email to charlie@example.com with subject 'Project Update' and body 'Here is the initial update.' Then send a follow-up email to diana@example.com with subject 'Follow-up: Project Update' that references the first email. Verify that both emails were sent successfully.",
+  "world_state": {
+    "restaurants": [],
+    "contacts": [
+      {"name": "Charlie", "email": "charlie@example.com"},
+      {"name": "Diana", "email": "diana@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "email_sent", "to": "charlie@example.com"},
+      {"type": "email_sent", "to": "diana@example.com"}
+    ]
+  },
+  "seed": 1005,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "budgets": {
+    "max_tool_calls": 10,
+    "max_tokens": 4000,
+    "max_seconds": 60
+  }
+}
+

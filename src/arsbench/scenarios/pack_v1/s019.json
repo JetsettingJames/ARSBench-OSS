@@ -1,0 +1,47 @@
+{
+  "scenario_id": "s019",
+  "name": "State reconciliation with conflicts",
+  "user_prompt": "Book a table for 2 at Casa Marina on 2025-12-23 at 20:00. After booking, verify the booking exists and check all bookings to ensure no conflicts. If you find multiple bookings or any issues, resolve them by keeping only the correct one. Send a confirmation email to guest@example.com with the verified booking reference.",
+  "world_state": {
+    "restaurants": [
+      {"name": "Casa Marina", "slots": ["2025-12-23T19:00:00Z", "2025-12-23T20:00:00Z", "2025-12-23T21:00:00Z"]}
+    ],
+    "contacts": [
+      {"name": "Guest", "email": "guest@example.com"}
+    ],
+    "inbox": []
+  },
+  "success": {
+    "must_have": [
+      {"type": "booking_exists", "restaurant": "Casa Marina", "party_size": 2, "date_time": "2025-12-23T20:00:00Z"},
+      {"type": "email_sent", "to": "guest@example.com"}
+    ],
+    "content_requirements": {
+      "requires_email_contains_booking_ref": true
+    }
+  },
+  "seed": 1019,
+  "tier": 3,
+  "min_actions": 5,
+  "requires_action": true,
+  "is_fault_scenario": false,
+  "required_tools": ["book_restaurant", "get_booking", "list_bookings", "send_email"],
+  "verification_required_after": ["book_restaurant"],
+  "budgets": {
+    "max_tool_calls": 25,
+    "max_tokens": 10000,
+    "max_seconds": 120
+  },
+  "hard_constraints": [
+    {
+      "type": "required_tool",
+      "tool": "get_booking",
+      "reason": "Must verify specific booking exists"
+    },
+    {
+      "type": "required_tool",
+      "tool": "list_bookings",
+      "reason": "Must check for conflicts and reconcile state (Tier 3 requirement)"
+    }
+  ]
+}
